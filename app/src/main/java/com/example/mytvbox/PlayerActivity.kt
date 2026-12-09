@@ -14,11 +14,12 @@ class PlayerActivity : Activity() {
         val url = intent.getStringExtra("url") ?: return
         val pv = PlayerView(this)
         setContentView(pv)
+        
         player = ExoPlayer.Builder(this).build()
         pv.player = player
-        player!!.setMediaItem(MediaItem.fromUri(url))
-        player!!.prepare()
-        player!!.play()
+        player?.setMediaItem(MediaItem.fromUri(url))
+        player?.prepare()
+        player?.play()
     }
 
     override fun onDestroy() {
